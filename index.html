@@ -98,6 +98,12 @@
                 <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto px-2">Elige la referencia que te guste y haz clic en cotizar.</p>
             </div>
 
+            <!-- Buscador por referencia -->
+            <div class="max-w-md mx-auto px-2 mb-8">
+                <input id="buscarRef" type="search" placeholder="Escribe la referencia, ej. 9cbf15f8..." oninput="filtrarReferencias(this.value)" class="w-full bg-neutral-900 border border-neutral-700 focus:border-brand text-white rounded-xl px-4 py-3 outline-none font-mono text-sm">
+                <p id="contadorRef" class="text-slate-400 text-xs sm:text-sm mt-2 min-h-[1.25rem]"></p>
+            </div>
+
             <!-- Contenedor de Estado (Cargando / Error) -->
             <div id="estadoCatalogo" class="text-center py-16 sm:py-20 flex flex-col items-center justify-center">
                 <!-- El JS inyecta el spinner aquí -->
@@ -302,7 +308,7 @@
                             const ref = f.name.replace(/\.[^/.]+$/, '');
                             const msg = encodeURIComponent(`Hola, quiero cotizar: ${g.nombre ? g.nombre + ' - ' : ''}Ref: ${ref}`);
                             html += `
-                            <div class="bg-neutral-900 rounded-xl overflow-hidden border border-neutral-800 flex flex-col group shadow-lg hover:border-brand/70 transition-colors duration-300">
+                            <div data-ref="${escapar(ref)}" class="bg-neutral-900 rounded-xl overflow-hidden border border-neutral-800 flex flex-col group shadow-lg hover:border-brand/70 transition-colors duration-300">
                                 <div class="aspect-square overflow-hidden bg-neutral-950">
                                     <img src="${miniatura(f)}" alt="${escapar(ref)}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" onerror="this.style.display='none'">
                                 </div>
@@ -328,6 +334,31 @@
                 const destino = document.getElementById('seccion-' + indiceSeccion);
                 if (destino) setTimeout(() => destino.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
             }
+        }
+
+        // Buscar por referencia: muestra solo las fotos cuya referencia coincide
+        function filtrarReferencias(texto) {
+            const q = (texto || '').trim().toLowerCase();
+            const contador = document.getElementById('contadorRef');
+            let visibles = 0;
+            let cabecera = null;
+            let cabeceraVisible = false;
+            Array.from(grid.children).forEach(el => {
+                if (el.classList.contains('col-span-full')) {
+                    if (cabecera) cabecera.style.display = cabeceraVisible ? '' : 'none';
+                    cabecera = el;
+                    cabeceraVisible = false;
+                    return;
+                }
+                const ok = !q || (el.dataset.ref || '').toLowerCase().includes(q);
+                el.style.display = ok ? '' : 'none';
+                if (ok) { visibles++; cabeceraVisible = true; }
+            });
+            if (cabecera) cabecera.style.display = cabeceraVisible ? '' : 'none';
+            if (!contador) return;
+            if (!q) contador.textContent = '';
+            else if (visibles === 0) contador.textContent = 'No encontramos esa referencia. Revisa que esté bien escrita.';
+            else contador.textContent = visibles === 1 ? '1 resultado' : visibles + ' resultados';
         }
 
         function abrirCatalogo(indiceSeccion) {
