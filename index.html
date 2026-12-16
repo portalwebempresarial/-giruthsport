@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Giruth Sport | Fábrica de Ropa Deportiva y Camisetas en Bogotá</title>
+    <title>Giruth Sport | Fábrica de Ropa Deportiva en Bogotá</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome para Íconos -->
@@ -54,12 +54,10 @@
                 <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight text-white">
                     Tu estilo, tu equipo, <span class="text-brand">tu marca al siguiente nivel</span>
                 </h1>
-                <p class="text-slate-300 text-base sm:text-lg lg:text-xl max-w-xl mx-auto lg:mx-0">
-                    Especialistas en la fabricación de uniformes de fútbol personalizados, camisetas profesionales, sudaderas familiares, buzos y camisas oversize.
-                </p>
+                <p class="text-slate-300 text-base sm:text-lg lg:text-xl max-w-xl mx-auto lg:mx-0">Fabricación directa en Bogotá. Revisa nuestro catálogo y cotiza por WhatsApp.</p>
                 <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
                     <button onclick="abrirCatalogo()" class="w-full sm:w-auto bg-brand hover:bg-brand-dark text-white font-bold text-base sm:text-lg px-8 py-4 rounded-xl transition shadow-xl shadow-brand/40 flex items-center justify-center gap-3">
-                        <i class="fa-solid fa-images text-xl sm:text-2xl"></i> VER CATÁLOGO DE CAMISETAS
+                        <i class="fa-solid fa-images text-xl sm:text-2xl"></i> VER CATÁLOGO
                     </button>
                 </div>
             </div>
@@ -68,7 +66,7 @@
             <div class="relative mx-auto w-full max-w-sm sm:max-w-md lg:max-w-none z-10">
                 <div class="absolute -inset-1 bg-gradient-to-r from-brand to-red-800 rounded-3xl blur opacity-30"></div>
                 <div class="relative bg-neutral-900 rounded-2xl overflow-hidden border border-neutral-800 shadow-2xl aspect-[4/5]">
-                    <img id="img-portada" src="" alt="Giruth Sport Colección" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x1000/171717/ef4444?text=Giruth+Sport'">
+                    <img id="img-portada" src="" style="display:none" alt="Giruth Sport Colección" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x1000/171717/ef4444?text=Giruth+Sport'">
                 </div>
             </div>
         </div>
@@ -78,64 +76,15 @@
     <section class="py-16 sm:py-20 bg-black border-b border-neutral-900">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-4">
-                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white">Nuestras Líneas de <span class="text-brand">Producción</span></h2>
-                <p class="text-slate-400 text-base sm:text-lg">Calidad superior en cada prenda, directo de fábrica para tu club, familia o negocio.</p>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white">Nuestras <span class="text-brand">Líneas</span></h2>
+                <p class="text-slate-400 text-base sm:text-lg">Estas son las líneas disponibles en nuestro catálogo.</p>
             </div>
             
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Producto 1 (Abre el modal del catálogo) -->
-                <div class="bg-neutral-900 rounded-2xl overflow-hidden border border-neutral-800 flex flex-col group cursor-pointer hover:border-brand transition shadow-lg h-full" onclick="abrirCatalogo()">
-                    <div class="aspect-[4/5] overflow-hidden relative">
-                        <img id="img-prod-1" src="" alt="Uniformes de Fútbol" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x800/171717/ef4444?text=Uniformes'">
-                        <span class="absolute top-4 left-4 bg-brand text-white text-xs font-bold px-3 py-1 rounded-full uppercase shadow-md flex items-center gap-1"><i class="fa-solid fa-fire"></i> Catálogo Dinámico</span>
-                    </div>
-                    <div class="p-6 flex flex-col flex-grow justify-between bg-gradient-to-t from-neutral-950 to-neutral-900">
-                        <div class="mb-6">
-                            <h3 class="text-xl font-bold text-white mb-2">Uniformes & Camisetas de Fútbol</h3>
-                            <p class="text-slate-400 text-sm leading-relaxed">Haz clic para abrir nuestra galería completa de diseños listos para personalizar con tu escudo y patrocinios.</p>
-                        </div>
-                        <button class="w-full bg-brand hover:bg-brand-dark text-white font-bold py-3.5 rounded-xl text-center transition flex items-center justify-center gap-2 shadow-lg shadow-brand/20">
-                            <i class="fa-solid fa-folder-open"></i> Ver Catálogo Completo
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Producto 2 -->
-                <div class="bg-neutral-900 rounded-2xl overflow-hidden border border-neutral-800 flex flex-col group shadow-lg h-full">
-                    <div class="aspect-[4/5] overflow-hidden relative">
-                        <img id="img-prod-2" src="" alt="Sudaderas Familiares" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x800/171717/ef4444?text=Sudaderas'">
-                    </div>
-                    <div class="p-6 flex flex-col flex-grow justify-between bg-gradient-to-t from-neutral-950 to-neutral-900">
-                        <div class="mb-6">
-                            <h3 class="text-xl font-bold text-white mb-2">Sudaderas para toda la Familia</h3>
-                            <p class="text-slate-400 text-sm leading-relaxed">Confort y abrigo en fleece perchado ideales para entrenar o uso casual con la mejor horma.</p>
-                        </div>
-                        <a href="https://wa.me/573059390106?text=Hola,%20quiero%20información%20de%20las%20Sudaderas%20Familiares" target="_blank" class="w-full bg-neutral-800 hover:bg-neutral-700 hover:text-white border border-neutral-700 text-slate-200 font-semibold py-3.5 rounded-xl text-center transition flex items-center justify-center gap-2">
-                            <i class="fa-brands fa-whatsapp text-lg text-green-500"></i> Cotizar Sudaderas
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Producto 3 -->
-                <div class="bg-neutral-900 rounded-2xl overflow-hidden border border-neutral-800 flex flex-col group shadow-lg h-full">
-                    <div class="aspect-[4/5] overflow-hidden relative">
-                        <img id="img-prod-3" src="" alt="Buzos Fútboleros" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x800/171717/ef4444?text=Buzos'">
-                    </div>
-                    <div class="p-6 flex flex-col flex-grow justify-between bg-gradient-to-t from-neutral-950 to-neutral-900">
-                        <div class="mb-6">
-                            <h3 class="text-xl font-bold text-white mb-2">Buzos Fútboleros & Oversize</h3>
-                            <p class="text-slate-400 text-sm leading-relaxed">Luce los colores de tu pasión con estilos modernos, algodón pesado y alta durabilidad.</p>
-                        </div>
-                        <a href="https://wa.me/573059390106?text=Hola,%20me%20interesan%20los%20Buzos%20y%20Camisas%20Oversize" target="_blank" class="w-full bg-neutral-800 hover:bg-neutral-700 hover:text-white border border-neutral-700 text-slate-200 font-semibold py-3.5 rounded-xl text-center transition flex items-center justify-center gap-2">
-                            <i class="fa-brands fa-whatsapp text-lg text-green-500"></i> Cotizar Buzos
-                        </a>
-                    </div>
-                </div>
-            </div>
+            <div id="lineasProduccion" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
         </div>
     </section>
 
-    <!-- VENTANA MODAL DEL CATÁLOGO DE CAMISETAS -->
+        <!-- VENTANA MODAL DEL CATÁLOGO -->
     <div id="modalCatalogo" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-md hidden overflow-y-auto">
         <div class="min-h-screen px-4 py-6 sm:py-8 max-w-7xl mx-auto relative">
             
@@ -145,9 +94,8 @@
             </button>
             
             <div class="clear-both mb-6 sm:mb-10 text-center pt-8 sm:pt-4">
-                <span class="text-brand font-bold uppercase tracking-widest text-xs sm:text-sm">Colección Exclusiva</span>
-                <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-3 sm:mb-4 mt-2">Catálogo de <span class="text-brand">Camisetas</span></h2>
-                <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto px-2">Elige la referencia que te guste y haz clic en cotizar. Se cargan automáticamente todos los modelos actualizados de nuestra fábrica.</p>
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-3 sm:mb-4 mt-2">Catálogo</h2>
+                <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto px-2">Elige la referencia que te guste y haz clic en cotizar.</p>
             </div>
 
             <!-- Contenedor de Estado (Cargando / Error) -->
@@ -202,192 +150,199 @@
 
     <!-- SCRIPTS -->
     <script>
+        // ===== CONFIGURACIÓN (Google Drive) =====
+        // Carpeta "CATALOGO WEB". Las subcarpetas son las líneas de producto y se muestran con su mismo nombre.
+        const DRIVE_FOLDER_ID = '1unR-yJZGTjOpmuosAZCe6-6HK1EQNaJ2';
+        const DRIVE_API_KEY = 'AIzaSyA9ydmoQpuzN0xxuP1kKbY6MkgGtv2wplI';
+        const WHATSAPP = 'https://wa.me/573059390106';
+
         const modal = document.getElementById('modalCatalogo');
         const body = document.body;
         const grid = document.getElementById('gridCatalogo');
         const estadoDiv = document.getElementById('estadoCatalogo');
-        let catalogoCargado = false; // Bandera para no cargar múltiples veces
+        const lineas = document.getElementById('lineasProduccion');
+        let catalogoRenderizado = false;
 
-        // ===== CONFIGURACIÓN DEL CATÁLOGO (Google Drive) =====
-        // Carpeta "CATALOGO WEB" en Drive. Es la ÚNICA fuente del catálogo.
-        const DRIVE_FOLDER_ID = '1unR-yJZGTjOpmuosAZCe6-6HK1EQNaJ2';
-        // API key de Google Cloud, restringida por dominio (HTTP referrers) y solo a Drive API.
-        const DRIVE_API_KEY = 'AIzaSyA9ydmoQpuzN0xxuP1kKbY6MkgGtv2wplI';
+        function escapar(texto) {
+            return String(texto).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        }
+        function miniatura(file) {
+            return `https://drive.google.com/thumbnail?id=${encodeURIComponent(file.id)}&sz=w1000`;
+        }
+        function mensajeError(texto) {
+            return `
+                <div class="flex flex-col items-center bg-neutral-900/50 p-6 sm:p-8 rounded-2xl border border-neutral-800">
+                    <i class="fa-solid fa-triangle-exclamation text-5xl text-red-500 mb-4"></i>
+                    <p class="text-white font-bold text-lg sm:text-xl">Ocurrió un problema de conexión</p>
+                    <p class="text-slate-400 text-sm mt-2 max-w-sm mx-auto leading-relaxed">${escapar(texto)}</p>
+                    <div class="mt-6 flex flex-col sm:flex-row gap-3">
+                        <button onclick="cargarVitrina()" class="bg-neutral-800 hover:bg-neutral-700 border border-neutral-600 text-white font-semibold py-2.5 px-6 rounded-lg"><i class="fa-solid fa-rotate-right"></i> Reintentar</button>
+                        <a href="${WHATSAPP}" target="_blank" class="bg-brand hover:bg-brand-dark text-white font-semibold py-2.5 px-6 rounded-lg"><i class="fa-brands fa-whatsapp"></i> Escribir por WhatsApp</a>
+                    </div>
+                </div>`;
+        }
 
-        // Lista todas las imágenes .jpg/.png de la carpeta de Drive, incluidas las subcarpetas (una sola vez por carga)
-        let archivosDrivePromesa = null;
-        function obtenerArchivosDrive() {
-            if (!archivosDrivePromesa) {
-                archivosDrivePromesa = (async () => {
+        // Lista todas las imágenes .jpg/.png de la carpeta y sus subcarpetas (una sola vez por carga)
+        let archivosPromesa = null;
+        function obtenerArchivos() {
+            if (!archivosPromesa) {
+                archivosPromesa = (async () => {
                     if (!DRIVE_API_KEY || DRIVE_API_KEY.startsWith('PEGAR_')) {
-                        throw new Error('El catálogo no está configurado todavía. Por favor, escríbenos por WhatsApp.');
+                        throw new Error('El catálogo no está configurado todavía.');
                     }
                     const imagenes = [];
-                    const pendientes = [DRIVE_FOLDER_ID];
+                    const pendientes = [{ id: DRIVE_FOLDER_ID, nombre: '' }];
                     const visitadas = new Set();
                     while (pendientes.length && visitadas.size < 200) {
-                        const carpeta = pendientes.shift();
-                        if (visitadas.has(carpeta)) continue;
-                        visitadas.add(carpeta);
+                        const actual = pendientes.shift();
+                        if (visitadas.has(actual.id)) continue;
+                        visitadas.add(actual.id);
                         let pageToken = '';
                         do {
-                            const q = `'${carpeta}' in parents and trashed = false and (mimeType = 'application/vnd.google-apps.folder' or mimeType = 'image/jpeg' or mimeType = 'image/png')`;
-                            const params = new URLSearchParams({
-                                q: q,
-                                fields: 'nextPageToken,files(id,name,mimeType)',
-                                pageSize: '1000',
-                                key: DRIVE_API_KEY
-                            });
+                            const q = `'${actual.id}' in parents and trashed = false and (mimeType = 'application/vnd.google-apps.folder' or mimeType = 'image/jpeg' or mimeType = 'image/png')`;
+                            const params = new URLSearchParams({ q: q, fields: 'nextPageToken,files(id,name,mimeType)', pageSize: '1000', key: DRIVE_API_KEY });
                             if (pageToken) params.set('pageToken', pageToken);
                             const response = await fetch(`https://www.googleapis.com/drive/v3/files?${params.toString()}`, { cache: 'no-store' });
                             const data = await response.json();
                             if (!response.ok) {
                                 if (data.error && /quota|rate/i.test(data.error.message || '')) {
-                                    throw new Error('Hemos recibido demasiadas visitas hoy. Por favor, contáctanos directamente al WhatsApp.');
+                                    throw new Error('Hemos recibido demasiadas visitas hoy.');
                                 }
                                 throw new Error('No pudimos conectar con el catálogo en este momento.');
                             }
                             for (const f of (data.files || [])) {
-                                if (f.mimeType === 'application/vnd.google-apps.folder') pendientes.push(f.id);
-                                else imagenes.push(f);
+                                if (f.mimeType === 'application/vnd.google-apps.folder') {
+                                    pendientes.push({ id: f.id, nombre: (f.name || '').trim() });
+                                } else {
+                                    imagenes.push({ id: f.id, name: f.name, carpeta: actual.nombre });
+                                }
                             }
                             pageToken = data.nextPageToken || '';
                         } while (pageToken);
                     }
-                    imagenes.sort((a, b) => a.name.localeCompare(b.name, 'es', { numeric: true }));
+                    imagenes.sort((a, b) => a.carpeta.localeCompare(b.carpeta, 'es', { numeric: true }) || a.name.localeCompare(b.name, 'es', { numeric: true }));
                     return imagenes;
                 })();
-                archivosDrivePromesa.catch(() => { archivosDrivePromesa = null; });
+                archivosPromesa.catch(() => { archivosPromesa = null; });
             }
-            return archivosDrivePromesa;
+            return archivosPromesa;
         }
 
-        // Portada y tarjetas: SOLO imágenes de Drive (sin GitHub)
-        function miniaturaDrive(file) {
-            return `https://drive.google.com/thumbnail?id=${encodeURIComponent(file.id)}&sz=w1000`;
-        }
-        async function cargarImagenesFijas() {
-            const ids = ['img-portada', 'img-prod-1', 'img-prod-2', 'img-prod-3'];
-            try {
-                const archivos = await obtenerArchivosDrive();
-                ids.forEach((id, k) => {
-                    const img = document.getElementById(id);
-                    if (!img) return;
-                    const file = archivos[k] || archivos[0];
-                    if (file) {
-                        img.src = miniaturaDrive(file);
-                    } else {
-                        img.style.display = 'none';
-                    }
-                });
-            } catch (e) {
-                ids.forEach(id => { const img = document.getElementById(id); if (img) img.style.display = 'none'; });
-            }
-        }
-        document.addEventListener('DOMContentLoaded', cargarImagenesFijas);
-
-        // Carga las imágenes .jpg/.jpeg/.png directamente desde la carpeta de Drive
-        async function cargarCatalogo() {
-            if (catalogoCargado) return;
-
-            grid.innerHTML = '';
-            estadoDiv.innerHTML = `
-                <div class="animate-pulse flex flex-col items-center">
-                    <i class="fa-solid fa-circle-notch fa-spin text-5xl sm:text-6xl text-brand mb-6"></i>
-                    <p class="text-white font-bold text-lg">Sincronizando catálogo...</p>
-                    <p class="text-slate-400 text-sm mt-2">Conectando con el catálogo de la fábrica.</p>
-                </div>
-            `;
-            estadoDiv.classList.remove('hidden');
-
-            try {
-                if (!DRIVE_API_KEY || DRIVE_API_KEY.startsWith('PEGAR_')) {
-                    throw new Error('El catálogo no está configurado todavía. Por favor, escríbenos por WhatsApp.');
+        // Agrupa las fotos por carpeta, en el orden y con el nombre que tienen en Drive
+        function agrupar(archivos) {
+            const grupos = [];
+            const mapa = new Map();
+            archivos.forEach(f => {
+                if (!mapa.has(f.carpeta)) {
+                    const g = { nombre: f.carpeta, fotos: [] };
+                    mapa.set(f.carpeta, g);
+                    grupos.push(g);
                 }
+                mapa.get(f.carpeta).fotos.push(f);
+            });
+            return grupos;
+        }
 
-                const archivos = await obtenerArchivosDrive();
-
-                if (archivos.length === 0) {
-                    estadoDiv.innerHTML = `
-                        <div class="flex flex-col items-center">
-                            <i class="fa-regular fa-folder-open text-5xl text-slate-600 mb-4"></i>
-                            <p class="text-slate-300 font-medium">El catálogo se está actualizando.</p>
-                            <p class="text-slate-500 text-sm mt-1">Por favor, inténtalo más tarde.</p>
-                        </div>
-                    `;
+        // Líneas de producto en la página principal (solo lo que hay en Drive)
+        async function cargarVitrina() {
+            lineas.innerHTML = '<div class="col-span-full text-center text-slate-400 py-10"><i class="fa-solid fa-circle-notch fa-spin text-3xl text-brand"></i></div>';
+            try {
+                const archivos = await obtenerArchivos();
+                const grupos = agrupar(archivos);
+                const portada = document.getElementById('img-portada');
+                if (archivos.length && portada) {
+                    portada.src = miniatura(archivos[0]);
+                    portada.style.display = '';
+                }
+                if (!grupos.length) {
+                    lineas.innerHTML = '<div class="col-span-full text-center text-slate-400 py-10">El catálogo se está actualizando.</div>';
                     return;
                 }
-
-                estadoDiv.classList.add('hidden');
-                let htmlAcumulado = '';
-
-                archivos.forEach(file => {
-                    const referencia = file.name.replace(/\.[^/.]+$/, '');
-                    const wsMensaje = `Hola, quiero cotizar la camiseta Ref: ${referencia}`;
-                    const wsEnlace = `https://wa.me/573059390106?text=${encodeURIComponent(wsMensaje)}`;
-                    // Miniatura pública de Drive (ancho 800 px)
-                    const urlImagenCompleta = `https://drive.google.com/thumbnail?id=${encodeURIComponent(file.id)}&sz=w800`;
-
-                    htmlAcumulado += `
-                        <div class="bg-neutral-900 rounded-xl overflow-hidden border border-neutral-800 flex flex-col group shadow-lg hover:border-brand/70 transition-colors duration-300">
-                            <div class="aspect-square overflow-hidden relative bg-neutral-950 flex items-center justify-center">
-                                <div class="absolute inset-0 flex items-center justify-center text-neutral-800 -z-10">
-                                    <i class="fa-solid fa-shirt text-4xl sm:text-5xl opacity-50"></i>
-                                </div>
-                                <img src="${urlImagenCompleta}" alt="Camiseta ${referencia}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" onerror="this.style.display='none'">
-                            </div>
-                            <div class="p-3 sm:p-4 flex flex-col justify-between flex-grow bg-neutral-900 border-t border-neutral-800">
-                                <span class="text-[10px] sm:text-xs text-slate-400 font-mono mb-2 sm:mb-3 truncate bg-black/50 px-2 py-1 rounded inline-block w-fit border border-neutral-800">Ref: ${referencia}</span>
-                                <a href="${wsEnlace}" target="_blank" class="w-full bg-neutral-800 hover:bg-brand hover:border-brand text-white text-xs sm:text-sm font-bold py-2.5 rounded-lg text-center transition-all flex items-center justify-center gap-1.5 border border-neutral-700 shadow-md">
-                                    <i class="fa-brands fa-whatsapp text-green-500 text-base sm:text-lg"></i> <span class="hidden min-[360px]:inline">Cotizar</span>
-                                </a>
-                            </div>
+                lineas.innerHTML = grupos.map((g, i) => {
+                    const titulo = g.nombre || 'Catálogo';
+                    return `
+                    <div class="bg-neutral-900 rounded-2xl overflow-hidden border border-neutral-800 flex flex-col group cursor-pointer hover:border-brand transition shadow-lg h-full" onclick="abrirCatalogo(${i})">
+                        <div class="aspect-[4/5] overflow-hidden relative">
+                            <img src="${miniatura(g.fotos[0])}" alt="${escapar(titulo)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" onerror="this.style.display='none'">
                         </div>
-                    `;
-                });
-
-                grid.innerHTML = htmlAcumulado;
-                catalogoCargado = true;
-
-            } catch (error) {
-                estadoDiv.innerHTML = `
-                    <div class="flex flex-col items-center bg-neutral-900/50 p-6 sm:p-8 rounded-2xl border border-neutral-800">
-                        <i class="fa-solid fa-triangle-exclamation text-5xl text-red-500 mb-4 drop-shadow-md"></i>
-                        <p class="text-white font-bold text-lg sm:text-xl">Ocurrió un problema de conexión</p>
-                        <p class="text-slate-400 text-sm mt-2 max-w-sm mx-auto leading-relaxed"></p>
-                        <div class="mt-6 flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
-                            <button onclick="cargarCatalogo()" class="w-full sm:w-auto bg-neutral-800 hover:bg-neutral-700 border border-neutral-600 text-white font-semibold py-2.5 px-6 rounded-lg transition flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-rotate-right"></i> Reintentar
+                        <div class="p-6 flex flex-col flex-grow justify-between bg-gradient-to-t from-neutral-950 to-neutral-900">
+                            <div class="mb-6">
+                                <h3 class="text-xl font-bold text-white mb-2">${escapar(titulo)}</h3>
+                                <p class="text-slate-400 text-sm">${g.fotos.length} referencia${g.fotos.length === 1 ? '' : 's'}</p>
+                            </div>
+                            <button class="w-full bg-brand hover:bg-brand-dark text-white font-bold py-3.5 rounded-xl text-center transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-folder-open"></i> Ver catálogo
                             </button>
-                            <a href="https://wa.me/573059390106?text=Hola,%20tuve%20problemas%20viendo%20el%20catálogo,%20¿Me%20lo%20envían?" target="_blank" class="w-full sm:w-auto bg-brand hover:bg-brand-dark text-white font-semibold py-2.5 px-6 rounded-lg transition flex items-center justify-center gap-2">
-                                <i class="fa-brands fa-whatsapp"></i> Pedir por WhatsApp
-                            </a>
                         </div>
-                    </div>
-                `;
-                // Se escribe el mensaje como texto para evitar inyección HTML
-                estadoDiv.querySelector('.text-slate-400').textContent = error.message;
+                    </div>`;
+                }).join('');
+            } catch (error) {
+                lineas.innerHTML = `<div class="col-span-full">${mensajeError(error.message)}</div>`;
             }
         }
 
-        // Lógica de apertura y cierre del Modal
-        function abrirCatalogo() {
-            modal.classList.remove('hidden');
-            body.classList.add('overflow-hidden'); 
-            cargarCatalogo(); 
+        // Catálogo completo: una sección por carpeta de Drive
+        async function cargarCatalogo(indiceSeccion) {
+            if (!catalogoRenderizado) {
+                estadoDiv.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin text-5xl text-brand"></i>';
+                estadoDiv.classList.remove('hidden');
+                try {
+                    const archivos = await obtenerArchivos();
+                    const grupos = agrupar(archivos);
+                    if (!grupos.length) {
+                        estadoDiv.innerHTML = '<p class="text-slate-300 font-medium">El catálogo se está actualizando.</p>';
+                        return;
+                    }
+                    let html = '';
+                    grupos.forEach((g, i) => {
+                        if (g.nombre) {
+                            html += `<div id="seccion-${i}" class="col-span-full pt-4 scroll-mt-24"><h3 class="text-2xl font-black text-white border-l-4 border-brand pl-3">${escapar(g.nombre)}</h3></div>`;
+                        }
+                        g.fotos.forEach(f => {
+                            const ref = f.name.replace(/\.[^/.]+$/, '');
+                            const msg = encodeURIComponent(`Hola, quiero cotizar: ${g.nombre ? g.nombre + ' - ' : ''}Ref: ${ref}`);
+                            html += `
+                            <div class="bg-neutral-900 rounded-xl overflow-hidden border border-neutral-800 flex flex-col group shadow-lg hover:border-brand/70 transition-colors duration-300">
+                                <div class="aspect-square overflow-hidden bg-neutral-950">
+                                    <img src="${miniatura(f)}" alt="${escapar(ref)}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" loading="lazy" onerror="this.style.display='none'">
+                                </div>
+                                <div class="p-3 sm:p-4 bg-neutral-900 border-t border-neutral-800">
+                                    <span class="text-[10px] sm:text-xs text-slate-400 font-mono mb-2 truncate bg-black/50 px-2 py-1 rounded inline-block w-fit border border-neutral-800">Ref: ${escapar(ref)}</span>
+                                    <a href="${WHATSAPP}?text=${msg}" target="_blank" class="w-full bg-neutral-800 hover:bg-brand text-white text-xs sm:text-sm font-bold py-2.5 rounded-lg text-center transition-all flex items-center justify-center gap-1.5 border border-neutral-700">
+                                        <i class="fa-brands fa-whatsapp text-green-500"></i> Cotizar
+                                    </a>
+                                </div>
+                            </div>`;
+                        });
+                    });
+                    grid.innerHTML = html;
+                    estadoDiv.classList.add('hidden');
+                    catalogoRenderizado = true;
+                } catch (error) {
+                    estadoDiv.innerHTML = mensajeError(error.message);
+                    estadoDiv.classList.remove('hidden');
+                    return;
+                }
+            }
+            if (indiceSeccion !== undefined) {
+                const destino = document.getElementById('seccion-' + indiceSeccion);
+                if (destino) setTimeout(() => destino.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+            }
         }
 
+        function abrirCatalogo(indiceSeccion) {
+            modal.classList.remove('hidden');
+            body.classList.add('overflow-hidden');
+            cargarCatalogo(indiceSeccion);
+        }
         function cerrarCatalogo() {
             modal.classList.add('hidden');
             body.classList.remove('overflow-hidden');
         }
-
-        // Accesibilidad y UX: Cerrar con Escape
         document.addEventListener('keydown', function(event) {
-            if (event.key === "Escape" && !modal.classList.contains('hidden')) {
-                cerrarCatalogo();
-            }
+            if (event.key === 'Escape' && !modal.classList.contains('hidden')) cerrarCatalogo();
         });
+        document.addEventListener('DOMContentLoaded', cargarVitrina);
     </script>
 </body>
 </html>
