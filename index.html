@@ -68,7 +68,7 @@
             <div class="relative mx-auto w-full max-w-sm sm:max-w-md lg:max-w-none z-10">
                 <div class="absolute -inset-1 bg-gradient-to-r from-brand to-red-800 rounded-3xl blur opacity-30"></div>
                 <div class="relative bg-neutral-900 rounded-2xl overflow-hidden border border-neutral-800 shadow-2xl aspect-[4/5]">
-                    <img src="https://raw.githubusercontent.com/landingpagedemiproyecto/-giruthsport/main/WhatsApp%20Image%202026-09-03%20at%209.45.21%20AM.jpeg" alt="Giruth Sport Colección" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x1000/171717/ef4444?text=Giruth+Sport'">
+                    <img id="img-portada" src="" alt="Giruth Sport Colección" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x1000/171717/ef4444?text=Giruth+Sport'">
                 </div>
             </div>
         </div>
@@ -86,7 +86,7 @@
                 <!-- Producto 1 (Abre el modal del catálogo) -->
                 <div class="bg-neutral-900 rounded-2xl overflow-hidden border border-neutral-800 flex flex-col group cursor-pointer hover:border-brand transition shadow-lg h-full" onclick="abrirCatalogo()">
                     <div class="aspect-[4/5] overflow-hidden relative">
-                        <img src="https://raw.githubusercontent.com/landingpagedemiproyecto/-giruthsport/main/WhatsApp%20Image%202026-09-03%20at%209.45.26%20AM.jpeg" alt="Uniformes de Fútbol" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x800/171717/ef4444?text=Uniformes'">
+                        <img id="img-prod-1" src="" alt="Uniformes de Fútbol" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x800/171717/ef4444?text=Uniformes'">
                         <span class="absolute top-4 left-4 bg-brand text-white text-xs font-bold px-3 py-1 rounded-full uppercase shadow-md flex items-center gap-1"><i class="fa-solid fa-fire"></i> Catálogo Dinámico</span>
                     </div>
                     <div class="p-6 flex flex-col flex-grow justify-between bg-gradient-to-t from-neutral-950 to-neutral-900">
@@ -103,7 +103,7 @@
                 <!-- Producto 2 -->
                 <div class="bg-neutral-900 rounded-2xl overflow-hidden border border-neutral-800 flex flex-col group shadow-lg h-full">
                     <div class="aspect-[4/5] overflow-hidden relative">
-                        <img src="https://raw.githubusercontent.com/landingpagedemiproyecto/-giruthsport/main/WhatsApp%20Image%202026-09-03%20at%209.45.22%20AM.jpeg" alt="Sudaderas Familiares" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x800/171717/ef4444?text=Sudaderas'">
+                        <img id="img-prod-2" src="" alt="Sudaderas Familiares" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x800/171717/ef4444?text=Sudaderas'">
                     </div>
                     <div class="p-6 flex flex-col flex-grow justify-between bg-gradient-to-t from-neutral-950 to-neutral-900">
                         <div class="mb-6">
@@ -119,7 +119,7 @@
                 <!-- Producto 3 -->
                 <div class="bg-neutral-900 rounded-2xl overflow-hidden border border-neutral-800 flex flex-col group shadow-lg h-full">
                     <div class="aspect-[4/5] overflow-hidden relative">
-                        <img src="https://raw.githubusercontent.com/landingpagedemiproyecto/-giruthsport/main/WhatsApp%20Image%202026-09-03%20at%209.45.21%20AM.jpeg" alt="Buzos Fútboleros" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x800/171717/ef4444?text=Buzos'">
+                        <img id="img-prod-3" src="" alt="Buzos Fútboleros" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x800/171717/ef4444?text=Buzos'">
                     </div>
                     <div class="p-6 flex flex-col flex-grow justify-between bg-gradient-to-t from-neutral-950 to-neutral-900">
                         <div class="mb-6">
@@ -214,6 +214,68 @@
         // API key de Google Cloud, restringida por dominio (HTTP referrers) y solo a Drive API.
         const DRIVE_API_KEY = 'AIzaSyA9ydmoQpuzN0xxuP1kKbY6MkgGtv2wplI';
 
+        // Lista los .jpg/.png de la carpeta de Drive (una sola vez por carga de página)
+        let archivosDrivePromesa = null;
+        function obtenerArchivosDrive() {
+            if (!archivosDrivePromesa) {
+                archivosDrivePromesa = (async () => {
+                    if (!DRIVE_API_KEY || DRIVE_API_KEY.startsWith('PEGAR_')) {
+                        throw new Error('El catálogo no está configurado todavía. Por favor, escríbenos por WhatsApp.');
+                    }
+                    const lista = [];
+                    let pageToken = '';
+                    do {
+                        const q = `'${DRIVE_FOLDER_ID}' in parents and trashed = false and (mimeType = 'image/jpeg' or mimeType = 'image/png')`;
+                        const params = new URLSearchParams({
+                            q: q,
+                            fields: 'nextPageToken,files(id,name,mimeType)',
+                            pageSize: '1000',
+                            orderBy: 'name',
+                            key: DRIVE_API_KEY
+                        });
+                        if (pageToken) params.set('pageToken', pageToken);
+                        const response = await fetch(`https://www.googleapis.com/drive/v3/files?${params.toString()}`, { cache: 'no-store' });
+                        const data = await response.json();
+                        if (!response.ok) {
+                            if (data.error && /quota|rate/i.test(data.error.message || '')) {
+                                throw new Error('Hemos recibido demasiadas visitas hoy. Por favor, contáctanos directamente al WhatsApp.');
+                            }
+                            throw new Error('No pudimos conectar con el catálogo en este momento.');
+                        }
+                        lista.push(...(data.files || []));
+                        pageToken = data.nextPageToken || '';
+                    } while (pageToken);
+                    return lista;
+                })();
+                archivosDrivePromesa.catch(() => { archivosDrivePromesa = null; });
+            }
+            return archivosDrivePromesa;
+        }
+
+        // Portada y tarjetas: SOLO imágenes de Drive (sin GitHub)
+        function miniaturaDrive(file) {
+            return `https://drive.google.com/thumbnail?id=${encodeURIComponent(file.id)}&sz=w1000`;
+        }
+        async function cargarImagenesFijas() {
+            const ids = ['img-portada', 'img-prod-1', 'img-prod-2', 'img-prod-3'];
+            try {
+                const archivos = await obtenerArchivosDrive();
+                ids.forEach((id, k) => {
+                    const img = document.getElementById(id);
+                    if (!img) return;
+                    const file = archivos[k] || archivos[0];
+                    if (file) {
+                        img.src = miniaturaDrive(file);
+                    } else {
+                        img.style.display = 'none';
+                    }
+                });
+            } catch (e) {
+                ids.forEach(id => { const img = document.getElementById(id); if (img) img.style.display = 'none'; });
+            }
+        }
+        document.addEventListener('DOMContentLoaded', cargarImagenesFijas);
+
         // Carga las imágenes .jpg/.jpeg/.png directamente desde la carpeta de Drive
         async function cargarCatalogo() {
             if (catalogoCargado) return;
@@ -233,35 +295,7 @@
                     throw new Error('El catálogo no está configurado todavía. Por favor, escríbenos por WhatsApp.');
                 }
 
-                // Listar todos los archivos de la carpeta (con paginación)
-                const archivos = [];
-                let pageToken = '';
-                do {
-                    const q = `'${DRIVE_FOLDER_ID}' in parents and trashed = false and (mimeType = 'image/jpeg' or mimeType = 'image/png')`;
-                    const params = new URLSearchParams({
-                        q: q,
-                        fields: 'nextPageToken,files(id,name,mimeType)',
-                        pageSize: '1000',
-                        orderBy: 'name',
-                        key: DRIVE_API_KEY
-                    });
-                    if (pageToken) params.set('pageToken', pageToken);
-
-                    const response = await fetch(`https://www.googleapis.com/drive/v3/files?${params.toString()}`, {
-                        cache: 'no-store'
-                    });
-                    const data = await response.json();
-
-                    if (!response.ok) {
-                        if (data.error && /quota|rate/i.test(data.error.message || '')) {
-                            throw new Error('Hemos recibido demasiadas visitas hoy. Por favor, contáctanos directamente al WhatsApp.');
-                        }
-                        throw new Error('No pudimos conectar con el catálogo en este momento.');
-                    }
-
-                    archivos.push(...(data.files || []));
-                    pageToken = data.nextPageToken || '';
-                } while (pageToken);
+                const archivos = await obtenerArchivosDrive();
 
                 if (archivos.length === 0) {
                     estadoDiv.innerHTML = `
