@@ -44,6 +44,16 @@
         </div>
     </header>
 
+    <!-- BUSCAR REFERENCIA (arriba, para pegar) -->
+    <section class="bg-neutral-950 border-b border-neutral-800 py-5 px-4">
+        <div class="max-w-3xl mx-auto">
+            <label for="buscarRefTop" class="block text-sm sm:text-base font-semibold text-slate-200 mb-2">¿Tienes una referencia? Pégala aquí para ver la foto</label>
+            <input id="buscarRefTop" type="search" autocomplete="off" oninput="buscarReferenciaTop(this.value)" placeholder="Pega la referencia aquí" class="w-full bg-neutral-900 border border-neutral-700 focus:border-brand text-white rounded-xl px-4 py-3 outline-none font-mono text-sm sm:text-base">
+            <p id="contadorRef" class="text-slate-400 text-xs sm:text-sm mt-2 min-h-[1.25rem]"></p>
+            <div id="resultadosRef" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3"></div>
+        </div>
+    </section>
+
     <!-- HERO SECTION -->
     <section class="relative bg-gradient-to-b from-neutral-900 to-black py-12 sm:py-20 lg:py-24 overflow-hidden border-b border-neutral-800">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
@@ -96,12 +106,6 @@
             <div class="clear-both mb-6 sm:mb-10 text-center pt-8 sm:pt-4">
                 <h2 class="text-3xl sm:text-4xl md:text-5xl font-black text-white mb-3 sm:mb-4 mt-2">Catálogo</h2>
                 <p class="text-slate-400 text-sm sm:text-base max-w-2xl mx-auto px-2">Elige la referencia que te guste y haz clic en cotizar.</p>
-            </div>
-
-            <!-- Buscador por referencia -->
-            <div class="max-w-md mx-auto px-2 mb-8">
-                <input id="buscarRef" type="search" placeholder="Escribe la referencia, ej. 9cbf15f8..." oninput="filtrarReferencias(this.value)" class="w-full bg-neutral-900 border border-neutral-700 focus:border-brand text-white rounded-xl px-4 py-3 outline-none font-mono text-sm">
-                <p id="contadorRef" class="text-slate-400 text-xs sm:text-sm mt-2 min-h-[1.25rem]"></p>
             </div>
 
             <!-- Contenedor de Estado (Cargando / Error) -->
@@ -336,29 +340,46 @@
             }
         }
 
-        // Buscar por referencia: muestra solo las fotos cuya referencia coincide
-        function filtrarReferencias(texto) {
+        // Buscar referencia desde la barra de arriba: muestra la foto y su botón Cotizar
+        let busquedaId = 0;
+        async function buscarReferenciaTop(texto) {
             const q = (texto || '').trim().toLowerCase();
-            const contador = document.getElementById('contadorRef');
-            let visibles = 0;
-            let cabecera = null;
-            let cabeceraVisible = false;
-            Array.from(grid.children).forEach(el => {
-                if (el.classList.contains('col-span-full')) {
-                    if (cabecera) cabecera.style.display = cabeceraVisible ? '' : 'none';
-                    cabecera = el;
-                    cabeceraVisible = false;
+            const res = document.getElementById('resultadosRef');
+            const cont = document.getElementById('contadorRef');
+            const id = ++busquedaId;
+            if (!q) { res.innerHTML = ''; cont.textContent = ''; return; }
+            cont.textContent = 'Buscando...';
+            try {
+                const archivos = await obtenerArchivos();
+                if (id !== busquedaId) return;
+                const sinExt = n => n.replace(/\.[^/.]+$/, '');
+                const hits = archivos.filter(f => sinExt(f.name).toLowerCase().includes(q));
+                if (!hits.length) {
+                    res.innerHTML = '';
+                    cont.textContent = 'No encontramos esa referencia. Revisa que esté bien escrita.';
                     return;
                 }
-                const ok = !q || (el.dataset.ref || '').toLowerCase().includes(q);
-                el.style.display = ok ? '' : 'none';
-                if (ok) { visibles++; cabeceraVisible = true; }
-            });
-            if (cabecera) cabecera.style.display = cabeceraVisible ? '' : 'none';
-            if (!contador) return;
-            if (!q) contador.textContent = '';
-            else if (visibles === 0) contador.textContent = 'No encontramos esa referencia. Revisa que esté bien escrita.';
-            else contador.textContent = visibles === 1 ? '1 resultado' : visibles + ' resultados';
+                const mostrados = hits.slice(0, 12);
+                cont.textContent = hits.length === 1 ? '1 resultado' : hits.length + ' resultados' + (hits.length > mostrados.length ? ' (mostrando ' + mostrados.length + ')' : '');
+                res.innerHTML = mostrados.map(f => {
+                    const ref = sinExt(f.name);
+                    const msg = encodeURIComponent(`Hola, quiero cotizar: ${f.carpeta ? f.carpeta + ' - ' : ''}Ref: ${ref}`);
+                    return `
+                    <div class="bg-neutral-900 rounded-xl overflow-hidden border border-neutral-800 flex flex-col">
+                        <div class="aspect-square overflow-hidden bg-neutral-950">
+                            <img src="${miniatura(f)}" alt="${escapar(ref)}" class="w-full h-full object-cover" loading="lazy" onerror="this.style.display='none'">
+                        </div>
+                        <div class="p-2 flex flex-col gap-1">
+                            <p class="text-[10px] font-mono text-slate-400 truncate">Ref: ${escapar(ref)}</p>
+                            ${f.carpeta ? `<p class="text-xs text-slate-300 truncate">${escapar(f.carpeta)}</p>` : ''}
+                            <a href="${WHATSAPP}?text=${msg}" target="_blank" class="mt-1 bg-brand hover:bg-brand-dark text-white text-xs font-bold py-2 rounded-lg text-center">Cotizar</a>
+                        </div>
+                    </div>`;
+                }).join('');
+            } catch (error) {
+                res.innerHTML = '';
+                cont.textContent = error.message;
+            }
         }
 
         function abrirCatalogo(indiceSeccion) {
