@@ -210,11 +210,11 @@
 
         // ===== CONFIGURACIÓN DEL CATÁLOGO (Google Drive) =====
         // Carpeta "CATALOGO WEB" en Drive. Es la ÚNICA fuente del catálogo.
-        const DRIVE_FOLDER_ID = '1fUb_QNTpx_N8_5NK_5wjfywJ_AJhXWrA';
+        const DRIVE_FOLDER_ID = '1unR-yJZGTjOpmuosAZCe6-6HK1EQNaJ2';
         // API key de Google Cloud, restringida por dominio (HTTP referrers) y solo a Drive API.
         const DRIVE_API_KEY = 'AIzaSyA9ydmoQpuzN0xxuP1kKbY6MkgGtv2wplI';
 
-        // Lista los .jpg/.png de la carpeta de Drive (una sola vez por carga de página)
+        // Lista todas las imágenes .jpg/.png de la carpeta de Drive, incluidas las subcarpetas (una sola vez por carga)
         let archivosDrivePromesa = null;
         function obtenerArchivosDrive() {
             if (!archivosDrivePromesa) {
@@ -222,30 +222,40 @@
                     if (!DRIVE_API_KEY || DRIVE_API_KEY.startsWith('PEGAR_')) {
                         throw new Error('El catálogo no está configurado todavía. Por favor, escríbenos por WhatsApp.');
                     }
-                    const lista = [];
-                    let pageToken = '';
-                    do {
-                        const q = `'${DRIVE_FOLDER_ID}' in parents and trashed = false and (mimeType = 'image/jpeg' or mimeType = 'image/png')`;
-                        const params = new URLSearchParams({
-                            q: q,
-                            fields: 'nextPageToken,files(id,name,mimeType)',
-                            pageSize: '1000',
-                            orderBy: 'name',
-                            key: DRIVE_API_KEY
-                        });
-                        if (pageToken) params.set('pageToken', pageToken);
-                        const response = await fetch(`https://www.googleapis.com/drive/v3/files?${params.toString()}`, { cache: 'no-store' });
-                        const data = await response.json();
-                        if (!response.ok) {
-                            if (data.error && /quota|rate/i.test(data.error.message || '')) {
-                                throw new Error('Hemos recibido demasiadas visitas hoy. Por favor, contáctanos directamente al WhatsApp.');
+                    const imagenes = [];
+                    const pendientes = [DRIVE_FOLDER_ID];
+                    const visitadas = new Set();
+                    while (pendientes.length && visitadas.size < 200) {
+                        const carpeta = pendientes.shift();
+                        if (visitadas.has(carpeta)) continue;
+                        visitadas.add(carpeta);
+                        let pageToken = '';
+                        do {
+                            const q = `'${carpeta}' in parents and trashed = false and (mimeType = 'application/vnd.google-apps.folder' or mimeType = 'image/jpeg' or mimeType = 'image/png')`;
+                            const params = new URLSearchParams({
+                                q: q,
+                                fields: 'nextPageToken,files(id,name,mimeType)',
+                                pageSize: '1000',
+                                key: DRIVE_API_KEY
+                            });
+                            if (pageToken) params.set('pageToken', pageToken);
+                            const response = await fetch(`https://www.googleapis.com/drive/v3/files?${params.toString()}`, { cache: 'no-store' });
+                            const data = await response.json();
+                            if (!response.ok) {
+                                if (data.error && /quota|rate/i.test(data.error.message || '')) {
+                                    throw new Error('Hemos recibido demasiadas visitas hoy. Por favor, contáctanos directamente al WhatsApp.');
+                                }
+                                throw new Error('No pudimos conectar con el catálogo en este momento.');
                             }
-                            throw new Error('No pudimos conectar con el catálogo en este momento.');
-                        }
-                        lista.push(...(data.files || []));
-                        pageToken = data.nextPageToken || '';
-                    } while (pageToken);
-                    return lista;
+                            for (const f of (data.files || [])) {
+                                if (f.mimeType === 'application/vnd.google-apps.folder') pendientes.push(f.id);
+                                else imagenes.push(f);
+                            }
+                            pageToken = data.nextPageToken || '';
+                        } while (pageToken);
+                    }
+                    imagenes.sort((a, b) => a.name.localeCompare(b.name, 'es', { numeric: true }));
+                    return imagenes;
                 })();
                 archivosDrivePromesa.catch(() => { archivosDrivePromesa = null; });
             }
